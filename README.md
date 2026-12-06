@@ -123,6 +123,13 @@ From [tested.json](tested.json):
 Put this folder in the `plugins/` folder of Akai's MPC Plugin SDK. With Python and Pillow installed, run
 `python tools/build_all.py`. The output is `build/GreasyCratez - VST - Twinz`.
 
+## Contact
+
+Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
+[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+All GreasyCratez plugins: [greasy.wtf/?Cratez](https://greasy.wtf/?Cratez).
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). All DSP is original. The skin fonts use the SIL Open Font License:
