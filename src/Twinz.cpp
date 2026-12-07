@@ -47,7 +47,7 @@ public:
         auto knob = [&](const char* id, const char* name, float def) { addParam(floatParam(id, name, 0.0f, 127.0f, def, "", 0)); };
         auto tri = [&](const char* id, const char* name, std::vector<std::string> c, int def) { addParam(choiceParam(id, name, std::move(c), def)); };
         auto sw = [&](const char* id, const char* name, bool def) { addParam(boolParam(id, name, def)); };
-        addParam(floatParam("level", "Level", -24.0f, 12.0f, 0.0f, "dB", 1));
+        addParam(floatParam("level", "Level", -24.0f, 12.0f, -1.0f, "dB", 1)   /* level-matched, 2026-12-06: trims only, default -1 dB */);
         // channel 1 (right half of the pedal)
         knob("gain1", "Gain 1", 40);
         knob("tone1", "Tone 1", 64);
@@ -404,9 +404,9 @@ private:
         prog("Double Boost", { { kOn1, 1 }, { kOn2, 1 }, { kMode1, 2 }, { kMode2, 0 }, { kGain1, 30 }, { kGain2, 40 }, { kVol1, 72 },
                                { kVol2, 62 }, { kMaster, 1 } });
         prog("Boost Into Drive", { { kOn1, 1 }, { kOn2, 1 }, { kMode1, 2 }, { kGain1, 44 }, { kVol1, 90 }, { kMode2, 1 }, { kGain2, 56 },
-                                   { kVol2, 58 } });
+                                   { kVol2, 58 }, { kLevel, -2 } });
         prog("Drive Lifter", { { kOn1, 1 }, { kOn2, 1 }, { kMode1, 1 }, { kGain1, 64 }, { kVol1, 66 }, { kMode2, 0 }, { kGain2, 30 },
-                               { kTone2, 96 }, { kVol2, 66 } });
+                               { kTone2, 96 }, { kVol2, 66 }, { kLevel, -1.5f } });
         prog("Treble Cleans", { { kOn1, 1 }, { kOn2, 0 }, { kMode1, 2 }, { kGain1, 24 }, { kTone1, 64 }, { kVol1, 72 }, { kTreble, 2 } });
         prog("Treble Snarl", { { kOn1, 1 }, { kOn2, 0 }, { kMode1, 0 }, { kGain1, 80 }, { kTone1, 60 }, { kVol1, 64 }, { kTreble, 2 },
                                { kHiGain1, 1 } });
@@ -414,7 +414,7 @@ private:
                                 { kVol2, 58 }, { kTreble, 2 } });
         prog("Overflow", { { kOn1, 1 }, { kOn2, 1 }, { kMode1, 0 }, { kMode2, 2 }, { kGain1, 118 }, { kGain2, 110 }, { kVol1, 60 },
                            { kVol2, 52 }, { kHiGain1, 1 }, { kHiGain2, 1 } });
-        prog("Synth Sheen", { { kOn2, 1 }, { kMode2, 1 }, { kGain2, 40 }, { kTone2, 84 }, { kVol2, 70 }, { kPLink2, 1 } });
+        prog("Synth Sheen", { { kOn2, 1 }, { kMode2, 1 }, { kGain2, 40 }, { kTone2, 84 }, { kVol2, 70 }, { kPLink2, 1 }, { kLevel, -1.5f } });
         prog("Drum Crunch", { { kOn2, 1 }, { kMode2, 2 }, { kGain2, 72 }, { kTone2, 70 }, { kVol2, 60 }, { kPres2, 40 } });
         prog("Bent: Dying Battery", { { kOn2, 1 }, { kMode2, 1 }, { kGain2, 70 }, { kVol2, 66 }, { kBend, 1 }, { kBStarve, 96 },
                                       { kBDiodes, 1 } });

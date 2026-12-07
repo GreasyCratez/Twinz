@@ -138,4 +138,5 @@ Barlow Semi Condensed ([tools/fonts/OFL.txt](tools/fonts/OFL.txt)) and Sedgwick 
 
 ## Changes
 
+* **0.1.1** (2026-12-06): level-matched against bypass (trims only: default Level -1 dB; Boost Into Drive, Drive Lifter and Synth Sheen carry their own Level). Bent: Feedback Howl is a howl program and exempt. Not installed.
 * **0.1.0** First release.
