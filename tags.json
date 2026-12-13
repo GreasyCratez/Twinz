@@ -4,7 +4,7 @@
   "kind": "effect",
   "style": "distortion",
   "family": "Drive",
-  "tags": ["overdrive", "distortion", "boost", "pedal-style", "circuit-bent"],
+  "tags": ["overdrive", "boost", "pedal-style", "circuit-bent"],
   "clap": ["audio-effect", "distortion", "stereo"],
   "vst3": "Fx|Distortion"
 }

@@ -7,7 +7,7 @@
 // tests). This file feeds the engine, applies expression to the knobs the CONTROL dips pick, the MOTOBYP momentary
 // footswitches, and the four preset slots (two on the preset toggle, two more with the BANK dip).
 //
-// Threads (the MoodRing 0.1.3 rules): Twinz never calls the host and never writes its own parameters.
+// Threads (the MoodRing 0.1.3 rules): Twinz never calls the host (the one exception: after a preset pick, see gc_preset_report.h) and never writes its own parameters.
 //   * LEDs are drawn by the skin straight from Ch 1 On / Ch 2 On / Hi Gain.
 //   * SAVE L / SAVE R act on any change of their parameter (each touch flips it), so nothing has to reset them.
 //   * The preset toggle works like the pedal's: recalling a slot changes the sound, not the knobs on screen. Each
@@ -20,6 +20,7 @@
 // track with the same numbers.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "twinz_engine.h"
 #include "twinz_params.h"
 
@@ -265,7 +266,7 @@ private:
         i.name = "Twinz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('T', 'w', 'n', 'z');   // == "uid" in plugin.json
-        i.version = 1000;
+        i.version = 1020;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -439,4 +440,4 @@ private:
     std::atomic<int> stage_{ kStageIdle };
 };
 
-MPC_PLUGIN_ENTRY(Twinz)
+GC_PLUGIN_ENTRY(Twinz)
