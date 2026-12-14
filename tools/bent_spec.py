@@ -154,7 +154,7 @@ SPEC = dict(
     skulls=[(1238, 300, 10)],
     stars=[(40, 200), (1244, 446)],
     tag=(980, 430),
-    legend=(40, 404),
+    legend=(72, 404),  mark_w=90,
 )
 
 PRODUCT = "Twinz"
