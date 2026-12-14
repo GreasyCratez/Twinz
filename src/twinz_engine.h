@@ -537,9 +537,12 @@ private:
             x *= coldEnv_[j];
             if (S.rng.uni() < cold_ * 0.0006f) x += 0.25f * S.rng.bi();    // crackle
         }
-        S.squealBuf[S.squealPos] = x;
+        // a bent pedal still must not explode: the squeal loop feeds back the saturated output, so the loop stays
+        // bounded however hard the drive runs (feeding back the raw value let it grow to inf / NaN)
+        const float y = 2.0f * softSat(x * 0.5f);
+        S.squealBuf[S.squealPos] = y;
         S.squealPos = (S.squealPos + 1) & 1023;
-        return 2.0f * softSat(x * 0.5f);                                    // a bent pedal still must not explode
+        return y;
     }
 
     float fs_ = 48000.0f, fs2_ = 96000.0f;
