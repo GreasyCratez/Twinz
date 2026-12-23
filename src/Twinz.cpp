@@ -266,7 +266,7 @@ private:
         i.name = "Twinz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('T', 'w', 'n', 'z');   // == "uid" in plugin.json
-        i.version = 1020;
+        i.version = 2000;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;

@@ -118,6 +118,9 @@ From [tested.json](tested.json):
 |---|---|---|---|
 | 0.1.0 | MPC Key 61 | 3.10.1.12 | 2026-12-05 |
 | 0.1.1 | MPC Key 61 | 3.10.1.12 | 2026-12-06 |
+| 0.1.2 | MPC Key 61 | 3.10.1.12 | 2026-12-12 |
+| 0.1.3 | MPC Key 61 | 3.11.0.12 | 2026-12-18 |
+| 0.2.0 | MPC Key 61 | 3.11.0.12 | 2026-12-22 |
 
 ## Build from source
 
@@ -141,6 +144,7 @@ Barlow Semi Condensed ([tools/fonts/OFL.txt](tools/fonts/OFL.txt)) and Sedgwick 
 
 ## Changes
 
+* **0.2.0** (2026-12-22): the PEDAL and HIDDEN pages in 3D: the plum pedal and its hidden panel on a wooden desk, a peek at the circuit board with its trimmers, bigger print, glass value windows. Sound, parameters and Q-Links unchanged. Tested on the MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-22.
 * **0.1.3** (2026-12-14): stops the bent squeal loop running away to NaN (stress-tested); the Greasy.wtf mark replaces the old logo.
 * **0.1.2** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (default Level -1 dB; Boost Into Drive, Drive Lifter and Synth Sheen carry their own Level). Bent: Feedback Howl is a howl program and exempt.

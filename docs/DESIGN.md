@@ -112,3 +112,14 @@ Measured on a desktop x86 CPU, stereo at 44.1 kHz, as a share of one core:
 | All bends on | approximately 3.3 % |
 
 The load on the ARM processor of the MPC is higher. It is not measured.
+
+## 3D face (0.2.0, 2026-12-22)
+
+Skin only; `skins/Q-Links.json` is byte-identical to 0.1.3's. PEDAL and HIDDEN are one baked page: `tools/face3d.py` holds the
+artwork and the flat positions, `tools/stomp3d/` is the family kit (its README has the loop), `tools/chassis/` the checked-in
+results. Re-bake with `python tools/stomp3d/bake.py` (Blender 5.1); `build_all.py` never needs Blender.
+
+* The dip cards are push keys that light in the channel's colour. The trimmers are the kit's `trimmer` knob shape; the slot in
+  each brass screw is a live film strip.
+* While MOTOBYP is on, the footswitch gets a ring in the channel's colour, brighter while it is held.
+* "HIDDEN + INSIDE" is printed on the panel's left edge, not in the gap between the two boxes, which is now the desk.
